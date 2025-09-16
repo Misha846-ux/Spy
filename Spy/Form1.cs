@@ -22,6 +22,11 @@ namespace Spy
                 {
                     ListViewWorker.AddElement(ProcessLog, item);
                 }
+                
+                foreach(var item in Spy.Classes.Interface.Settings.BannedWords)
+                {
+                    BannedWordList.Items.Insert(0, new ListViewItem(item));
+                }
             }
             catch
             {
@@ -170,6 +175,7 @@ namespace Spy
         private void UpdateBannedVList()
         {
             BannedProcesses.Items.Clear();
+            
             foreach (var item in Classes.Interface.Settings.BannedProcesses)
             {
 
@@ -179,6 +185,7 @@ namespace Spy
                 }));
 
             }
+            
         }
 
         private void ClearText_Click(object sender, EventArgs e)
@@ -206,14 +213,8 @@ namespace Spy
         {
             string path = @"..\..\..\Files\settings.json";
             FileWriter.ClearJsonFile(path);
-            try
-            {
-                Classes.Interface.Settings.BannedProcesses = FileReader.LoadListFromJson<string>(path);
-            }
-            catch
-            {
-                Classes.Interface.Settings.BannedProcesses = new List<string>();
-            }
+            Classes.Interface.Settings.BannedProcesses = new List<string>();
+            Classes.Interface.Settings.BannedWords = new List<string>();
             UpdateBannedVList();
         }
 
@@ -237,6 +238,31 @@ namespace Spy
                 ListViewWorker.AddElement(ProcessLog, item);
             }
 
+        }
+
+        private void SaveWord_Click(object sender, EventArgs e)
+        {
+            Spy.Classes.Interface.Settings.BannedWords.Add(WordInput.Text);
+            BannedWordList.Items.Insert(0, new ListViewItem(WordInput.Text));
+            WordInput.Clear();
+            Spy.Classes.Interface.Settings.SaveSettings();
+        }
+
+        private void BannedWordList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (BannedWordList.SelectedItems.Count > 0)
+            {
+                ListViewItem item = BannedWordList.SelectedItems[0];
+                var result = MessageBox.Show($"Are you sure you want to unban {item.Text}",
+                         "", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result == DialogResult.Yes)
+                {
+                    Spy.Classes.Interface.Settings.BannedWords.Remove(item.Text);
+                    BannedWordList.Items.Remove(item);
+                    Spy.Classes.Interface.Settings.SaveSettings();
+                }
+                    
+            }
         }
     }
 }

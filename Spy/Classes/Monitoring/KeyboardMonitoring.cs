@@ -26,6 +26,9 @@ namespace Spy.Classes.Monitoring
                 rtb.Invoke((Action)(() =>
                 {
                     RTextBoxWorker.AddText(rtb,ch.ToString());
+                    rtb.Text = Settings.CheckForBanWord(rtb.Text);
+
+                    //Save
                     string path = @"..\..\..\Files\text.json";
                     List<string> crutch = new List<string>();
                     crutch.Add(rtb.Text);

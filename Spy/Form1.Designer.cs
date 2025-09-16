@@ -49,6 +49,10 @@ namespace Spy
             TextTrack = new Button();
             processes = new Button();
             SettingsPanel = new Panel();
+            SaveWord = new Button();
+            WordInput = new TextBox();
+            BannedWordList = new ListView();
+            columnHeader8 = new ColumnHeader();
             Updatelog = new Button();
             ClearSettings = new Button();
             ClearProcessLog = new Button();
@@ -241,6 +245,9 @@ namespace Spy
             // SettingsPanel
             // 
             SettingsPanel.BackColor = SystemColors.Control;
+            SettingsPanel.Controls.Add(SaveWord);
+            SettingsPanel.Controls.Add(WordInput);
+            SettingsPanel.Controls.Add(BannedWordList);
             SettingsPanel.Controls.Add(Updatelog);
             SettingsPanel.Controls.Add(ClearSettings);
             SettingsPanel.Controls.Add(ClearProcessLog);
@@ -254,6 +261,41 @@ namespace Spy
             SettingsPanel.Size = new Size(800, 450);
             SettingsPanel.TabIndex = 1;
             SettingsPanel.Visible = false;
+            // 
+            // SaveWord
+            // 
+            SaveWord.Location = new Point(375, 402);
+            SaveWord.Name = "SaveWord";
+            SaveWord.Size = new Size(116, 27);
+            SaveWord.TabIndex = 9;
+            SaveWord.Text = "Add Banned word";
+            SaveWord.UseVisualStyleBackColor = true;
+            SaveWord.Click += SaveWord_Click;
+            // 
+            // WordInput
+            // 
+            WordInput.Location = new Point(497, 402);
+            WordInput.Name = "WordInput";
+            WordInput.Size = new Size(303, 27);
+            WordInput.TabIndex = 8;
+            // 
+            // BannedWordList
+            // 
+            BannedWordList.Columns.AddRange(new ColumnHeader[] { columnHeader8 });
+            BannedWordList.FullRowSelect = true;
+            BannedWordList.GridLines = true;
+            BannedWordList.Location = new Point(375, 215);
+            BannedWordList.Name = "BannedWordList";
+            BannedWordList.Size = new Size(425, 181);
+            BannedWordList.TabIndex = 7;
+            BannedWordList.UseCompatibleStateImageBehavior = false;
+            BannedWordList.View = View.Details;
+            BannedWordList.SelectedIndexChanged += BannedWordList_SelectedIndexChanged;
+            // 
+            // columnHeader8
+            // 
+            columnHeader8.Text = "Banned Words";
+            columnHeader8.Width = 350;
             // 
             // Updatelog
             // 
@@ -397,5 +439,9 @@ namespace Spy
         private Button ClearProcessLog;
         private Button ClearText;
         private Button Updatelog;
+        private ListView BannedWordList;
+        private ColumnHeader columnHeader8;
+        private Button SaveWord;
+        private TextBox WordInput;
     }
 }

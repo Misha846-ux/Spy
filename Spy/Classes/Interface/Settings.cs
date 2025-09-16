@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Spy.Classes.Files;
 
@@ -11,18 +12,23 @@ namespace Spy.Classes.Interface
     {
         public static int DelayAProc {  get; set; }
         public static List<string> BannedProcesses { get; set; }
+        public static List<string> BannedWords { get; set; }
         public static string path;
         static Settings()
         {
             path = @"..\..\..\Files\settings.json";
             DelayAProc = 50;
+            BannedWords = new List<string>();
+            BannedProcesses = new List<string>();
             try
             {
-                BannedProcesses = FileReader.LoadListFromJson<string>(path);
+                List<List<string>> cell = FileReader.LoadListFromJson<List<string>>(path);
+                BannedProcesses = cell[0];
+                BannedWords = cell[1];
             }
             catch
             {
-                BannedProcesses = new List<string>();
+                
             }
         }
 
@@ -37,14 +43,41 @@ namespace Spy.Classes.Interface
                 if (((ProcessNote)(item.Tag)).IsBann)
                 {
                     Classes.Interface.Settings.BannedProcesses.Add(item.SubItems[0].Text);
-                    FileWriter.SaveListToJson(BannedProcesses, path);
+                    SaveSettings();
                 }
                 else
                 {
                     Classes.Interface.Settings.BannedProcesses.Remove(item.SubItems[0].Text);
-                    FileWriter.SaveListToJson(BannedProcesses, path);
+                    SaveSettings();
                 }
             }
+        }
+        public static void SaveSettings()
+        {
+            List<List<string>> cell = new List<List<string>>();
+            cell.Add(BannedProcesses);
+            cell.Add(BannedWords);
+            FileWriter.SaveListToJson(cell, path);
+        }
+
+        public static string CheckForBanWord(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input) || BannedWords.Count == 0)
+            {
+                return input;
+            }
+            string result = input;
+
+            foreach (var word in BannedWords)
+            {
+                if (!string.IsNullOrWhiteSpace(word))
+                {
+                    string pattern = $@"\b{Regex.Escape(word)}\b";
+                    result = Regex.Replace(result, pattern, "I ban this word!!!!!", RegexOptions.IgnoreCase);
+                }
+            }
+
+            return result;
         }
     }
 }
